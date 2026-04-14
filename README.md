@@ -1,135 +1,280 @@
-## TaskFlow
+# 🧠 TaskFlow - Backend + Frontend (API REST con Express)
 
-TaskFlow es una aplicación de tareas sencilla para practicar **JavaScript (ES6+)**, **manipulación del DOM**, **Tailwind CSS** y persistencia con **LocalStorage**.
+## 📌 Descripción del proyecto
 
-### Objetivo
+TaskFlow es una aplicación de gestión de tareas desarrollada en JavaScript que ha evolucionado desde una aplicación frontend con almacenamiento local (LocalStorage) hasta una arquitectura completa cliente-servidor utilizando Node.js y Express.
 
-Ofrecer una “to‑do list” pequeña, bien estructurada y fácil de extender (prioridad, fechas, categorías, etc.).
-
-### Tecnologías
-
-- **HTML5**: estructura de la interfaz.
-- **Tailwind CSS**: estilos y layout responsive.
-- **JavaScript puro**: lógica de la app, eventos, renderizado y persistencia.
-- **LocalStorage**: guardar tareas y preferencias (tema).
-
-### Funcionalidades
-
-- **Crear tareas** desde un formulario.
-- **Editar tareas** (cambiar el texto y guardar).
-- **Completar / deshacer** tareas.
-- **Eliminar tareas**.
-- **Buscar** por texto.
-- **Prioridad** (baja / media / alta) con indicador visual y **ordenación por prioridad**.
-- **Fecha límite opcional** con etiquetas (“Vence hoy/mañana”) y **resaltado de tareas vencidas**.
-- **Acciones masivas**:
-  - Completar todas
-  - Borrar completadas (con confirmación)
-  - Vaciar todo (con confirmación)
-- **Contador** de tareas pendientes.
-- **Modo claro/oscuro** con preferencia guardada.
-
-### Documentación de funcionalidades (cómo se usan)
-
-#### Añadir tarea
-
-- Escribe un texto en **“Escribe una nueva tarea…”**.
-- Elige una **prioridad** (Baja/Media/Alta).
-- (Opcional) selecciona una **fecha límite**.
-- Pulsa **Añadir**.
-
-#### Completar / deshacer
-
-- En cada tarjeta, pulsa **Completar** para marcarla como hecha.
-- Si ya está completada, el botón pasa a **Deshacer**.
-
-#### Editar tarea
-
-- Pulsa **Editar** en una tarjeta.
-- Modifica el texto y pulsa **Guardar**.
-- Si no quieres aplicar cambios, pulsa **Cancelar**.
-
-#### Buscar
-
-- En el campo **Buscar tareas…** escribe parte del texto.
-- Se mostrarán solo las tareas que contengan ese texto (no distingue mayúsculas/minúsculas).
-
-#### Prioridad (baja / media / alta)
-
-- Cada tarea muestra un **badge** con su prioridad:
-  - **Alta**: rojo
-  - **Media**: amarillo
-  - **Baja**: verde
-- La lista se **ordena automáticamente** por prioridad (Alta → Media → Baja).
-
-#### Fecha límite
-
-- Si asignas una fecha, la tarea muestra:
-  - **“Vence hoy”** si la fecha es hoy
-  - **“Vence mañana”** si la fecha es mañana
-  - **“Vence: dd/mm/aaaa”** en otros casos
-- Las tareas **vencidas** (fecha pasada) se **resaltan** cuando no están completadas.
-
-#### Acciones masivas
-
-- **Completar todas**: marca todas las tareas como completadas.
-- **Borrar completadas**: elimina todas las tareas completadas (pide confirmación).
-- **Vaciar todo**: elimina todas las tareas (pide confirmación).
-
-### Persistencia (LocalStorage)
-
-- Las tareas se guardan automáticamente en el navegador mediante `localStorage`.
-- La preferencia de tema (claro/oscuro) también se guarda para mantenerla entre recargas.
-
-### Estructura del proyecto
-
-- `index.html`: interfaz (formularios, listas, botones).
-- `app.js`: lógica principal de tareas (estado, render, localStorage).
-- `theme.js`: modo claro/oscuro.
-- `input.css` / `output.css`: Tailwind (entrada / compilado).
-
-### Uso
-
-Abre `index.html` en el navegador (o sirve la carpeta con un servidor estático).
-## 🚀 Backend TaskFlow
-
-El proyecto incluye un backend desarrollado con Node.js y Express siguiendo arquitectura por capas:
-
-- Routes → definen endpoints REST
-- Controllers → gestionan request/response
-- Services → lógica de negocio
-
-### Endpoints
-
-GET /api/v1/tasks → obtener tareas  
-POST /api/v1/tasks → crear tarea  
-PATCH /api/v1/tasks/:id → actualizar tarea  
-DELETE /api/v1/tasks/:id → eliminar tarea  
-DELETE /api/v1/tasks/completed → eliminar completadas  
-DELETE /api/v1/tasks → eliminar todas  
-
-### Tecnologías usadas
-
-- Express
-- CORS
-- dotenv
-- nodemon
+En esta fase, el proyecto implementa una **API RESTful**, separa responsabilidades mediante **arquitectura por capas** y conecta el frontend con el backend eliminando completamente LocalStorage.
 
 ---
 
-## 🔄 Frontend
+## 🏗️ Arquitectura del proyecto
 
-El frontend ya no usa LocalStorage, ahora consume la API mediante `fetch`.
+El proyecto está dividido en dos partes principales:
 
-Se gestionan:
-
-- estado de carga
-- errores de red
-- sincronización con backend
+```text
+taskflow/
+├── server/          # Backend con Express
+│   ├── src/
+│   │   ├── config/       # Variables de entorno
+│   │   ├── controllers/  # Controladores HTTP
+│   │   ├── routes/       # Definición de rutas
+│   │   ├── services/     # Lógica de negocio
+│   │   └── index.js      # Punto de entrada
+│   ├── .env
+│   └── package.json
+│
+├── app.js           # Frontend (cliente)
+├── index.html
+├── styles.css
+└── docs/
+    └── backend-api.md
+```
 
 ---
 
-## ⚠️ Nota
+## ⚙️ Tecnologías utilizadas
 
-Actualmente los datos se almacenan en memoria (no persistente).  
-Al reiniciar el servidor se pierden las tareas.
+* Node.js
+* Express.js
+* CORS
+* dotenv
+* JavaScript (ES6+)
+* TailwindCSS (frontend)
+* Fetch API
+
+---
+
+## 🚀 Backend - API RESTful
+
+### 🔗 Base URL
+
+```text
+http://localhost:3000/api/v1/tasks
+```
+
+---
+
+### 📥 Endpoints disponibles
+
+#### 🔹 Obtener todas las tareas
+
+```http
+GET /api/v1/tasks
+```
+
+#### 🔹 Crear una tarea
+
+```http
+POST /api/v1/tasks
+```
+
+Body ejemplo:
+
+```json
+{
+  "text": "Estudiar backend",
+  "priority": "high"
+}
+```
+
+Respuesta:
+
+```json
+201 Created
+```
+
+---
+
+#### 🔹 Eliminar una tarea
+
+```http
+DELETE /api/v1/tasks/:id
+```
+
+Respuesta:
+
+```http
+204 No Content
+```
+
+---
+
+## 🧠 Arquitectura por capas
+
+El backend está estructurado en tres capas:
+
+### 1. 🟦 Routes
+
+* Definen endpoints HTTP
+* No contienen lógica
+
+```js
+router.get("/", getTasks);
+```
+
+---
+
+### 2. 🟨 Controllers
+
+* Reciben datos de `req`
+* Validan inputs
+* Devuelven respuesta HTTP
+
+```js
+if (!text) {
+  return res.status(400).json({ error: "Texto requerido" });
+}
+```
+
+---
+
+### 3. 🟥 Services
+
+* Contienen lógica de negocio
+* Manejan datos (simulación con array)
+
+```js
+let tasks = [];
+```
+
+---
+
+## 🔒 Validación de datos
+
+Se implementa validación defensiva en los controladores:
+
+* Verificación de tipos
+* Validación de campos obligatorios
+* Prevención de datos inválidos
+
+Ejemplo:
+
+```js
+if (!text || typeof text !== "string") {
+  return res.status(400).json({ error: "Texto inválido" });
+}
+```
+
+---
+
+## ⚠️ Manejo de errores
+
+Middleware global:
+
+```js
+app.use((err, req, res, next) => {
+  if (err.message === "NOT_FOUND") {
+    return res.status(404).json({ error: "Recurso no encontrado" });
+  }
+
+  console.error(err);
+  res.status(500).json({ error: "Error interno del servidor" });
+});
+```
+
+---
+
+## 🌍 Variables de entorno
+
+Archivo `.env`:
+
+```env
+PORT=3000
+```
+
+Carga mediante:
+
+```js
+require("dotenv").config();
+```
+
+Validación:
+
+```js
+if (!process.env.PORT) {
+  throw new Error("El puerto no está definido");
+}
+```
+
+---
+
+## 🔗 Conexión frontend-backend
+
+Se ha eliminado completamente LocalStorage.
+
+El frontend ahora usa `fetch`:
+
+```js
+await fetch("http://localhost:3000/api/v1/tasks");
+```
+
+---
+
+## 🔄 Estados de la UI
+
+Se gestionan tres estados:
+
+* ⏳ Cargando
+* ✅ Éxito
+* ❌ Error
+
+---
+
+## 🧪 Pruebas de API
+
+Se han realizado pruebas con:
+
+* Postman / Thunder Client
+
+Casos testeados:
+
+* POST sin datos → 400
+* DELETE inexistente → 404
+* Peticiones correctas → 200 / 201 / 204
+
+---
+
+## 📚 Documentación adicional
+
+Archivo:
+
+```text
+docs/backend-api.md
+```
+
+Incluye información sobre:
+
+* Axios
+* Postman
+* Sentry
+* Swagger
+
+---
+
+## ☁️ Despliegue
+
+El proyecto está preparado para despliegue en:
+
+* Vercel (frontend)
+* Vercel / Render (backend)
+
+---
+
+## 🧠 Conclusiones
+
+Este proyecto demuestra:
+
+* Separación de responsabilidades
+* Diseño de APIs RESTful
+* Validación de datos en backend
+* Manejo de errores robusto
+* Comunicación cliente-servidor
+
+El paso de LocalStorage a una API real representa un cambio fundamental hacia aplicaciones escalables y profesionales.
+
+---
+
+## 👨‍💻 Autor
+
+Proyecto desarrollado como práctica de backend con Node.js y Express.
